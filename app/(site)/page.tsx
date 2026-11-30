@@ -1,24 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import Marquee from "@/components/Marquee";
+import CollectionIndex from "@/components/CollectionIndex";
 import ProductCard from "@/components/ProductCard";
+import Signature from "@/components/Signature";
+import { getCollections } from "@/lib/collections";
 import WaxDive from "@/components/WaxDive";
-import { WaxPattern } from "@/components/patterns";
+import FacadeScroll from "@/components/FacadeScroll";
 import { getCategories, getProduct, getProducts } from "@/lib/catalogue";
 import { SHOP_NAME, getSettings, whatsappLink } from "@/lib/site";
 
 const promises = [
   { title: "Commande sur WhatsApp", text: "Choisissez vos articles, envoyez la liste, on vous répond vite." },
-  { title: "Livraison au Sénégal", text: "Dakar en 24 h, les régions sous 48 à 72 h." },
+  { title: "Livraison au Sénégal", text: "Dakar en 24 h, les régions sous 48 à 72 h." },
   { title: "Wave & Orange Money", text: "Payez comme vous préférez, à la livraison ou à l'avance." },
 ];
 
 export default async function Home() {
-  const [settings, categories, featuredAll, newestAll] = await Promise.all([
+  const [settings, categories, featuredAll, newestAll, collections] = await Promise.all([
     getSettings(),
     getCategories(),
     getProducts({ featured: true }),
     getProducts({ isNew: true }),
+    getCollections(),
   ]);
   const featured = featuredAll.slice(0, 4);
   const newest = newestAll.slice(0, 3);
@@ -30,71 +33,76 @@ export default async function Home() {
 
   return (
     <>
+      <FacadeScroll />
       <WaxDive photo={fabricImage} />
-      <Marquee />
 
       {/* Ouverture */}
       <section className="container-page grid gap-10 pb-16 pt-16 md:grid-cols-12 md:items-center md:pt-24 lg:pb-24">
         <div className="md:col-span-5">
-          <p className="eyebrow">Nouvelle collection · {new Date().getFullYear()}</p>
-          <h2 className="mt-5 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-            L’élégance <em className="text-earth">sénégalaise</em>, choisie pour vous.
+          <h2 className="font-display text-5xl leading-[0.95] sm:text-6xl">
+            Choisissez en ligne, commandez sur WhatsApp
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted">{settings.heroText}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link href="/boutique" className="btn-dark">
-              Découvrir la boutique
+              Voir la boutique
             </Link>
             <a
               href={ask("je voudrais des conseils.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline"
+              className="text-sm font-semibold underline underline-offset-4 hover:text-accent"
             >
-              Conseil sur WhatsApp
+              Demander conseil sur WhatsApp
             </a>
           </div>
         </div>
         <div className="relative md:col-span-7">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand sm:aspect-[5/4] md:aspect-[4/5] lg:aspect-[5/4]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-mist sm:aspect-[5/4] md:aspect-[4/5] lg:aspect-[5/4]">
             {heroImage && (
               <Image src={heroImage} alt="" fill priority sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
             )}
           </div>
           {spotlight && (
-            <div className="absolute -bottom-6 left-4 max-w-[15rem] bg-ivory p-5 shadow-[0_20px_50px_-20px_rgba(27,21,17,0.35)] sm:left-8">
-              <p className="eyebrow">À la une</p>
-              <p className="mt-2 font-display text-2xl leading-tight">{spotlight.name}</p>
-              <Link href={`/produits/${spotlight.slug}`} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">
-                Voir l’article
+            <p className="mt-3 text-sm text-muted">
+              À la une :{" "}
+              <Link href={`/produits/${spotlight.slug}`} className="font-semibold text-ink underline underline-offset-4">
+                {spotlight.name}
               </Link>
-            </div>
+            </p>
           )}
         </div>
       </section>
 
       {/* Promesses */}
-      <section className="border-y border-line bg-sand/60">
-        <ul className="container-page grid gap-6 py-8 sm:grid-cols-3">
+      <section className="bg-ink text-paper">
+        <dl className="container-page grid gap-x-10 gap-y-4 py-6 text-sm md:grid-cols-[auto_1fr]">
           {promises.map((p) => (
-            <li key={p.title} className="flex gap-4">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true" />
-              <div>
-                <p className="font-semibold">{p.title}</p>
-                <p className="mt-1 text-sm text-muted">{p.text}</p>
-              </div>
-            </li>
+            <div key={p.title} className="contents">
+              <dt className="font-semibold">{p.title}</dt>
+              <dd className="text-paper/75">{p.text}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
+
+      {/* Collections */}
+      <section className="container-page pt-20 lg:pt-28">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <h2 className="font-display text-4xl sm:text-5xl">Collections par occasion</h2>
+          <Link href="/collections" className="hidden text-sm font-semibold underline underline-offset-4 sm:block">
+            Toutes les collections
+          </Link>
+        </div>
+        <CollectionIndex collections={collections} />
+      </section>
+
+      <Signature wolof={settings.wolof} meaning={settings.wolofMeaning} />
 
       {/* Univers */}
       <section className="container-page py-20 lg:py-28">
-        <div data-reveal className="flex items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Nos univers</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Tout pour vos grandes occasions</h2>
-          </div>
+        <div className="flex items-end justify-between gap-6">
+          <h2 className="font-display text-4xl sm:text-5xl">Nos rayons</h2>
           <Link href="/boutique" className="hidden text-sm font-semibold underline underline-offset-4 sm:block">
             Tout voir
           </Link>
@@ -104,9 +112,7 @@ export default async function Home() {
             <Link
               key={c.slug}
               href={`/boutique?categorie=${c.slug}`}
-              data-reveal
-              style={{ "--i": i } as React.CSSProperties}
-              className={`group relative overflow-hidden rounded-sm bg-sand ${i === 0 ? "col-span-2 aspect-[16/10] lg:col-span-1 lg:aspect-[3/4]" : "aspect-[3/4]"}`}
+              className={`group relative overflow-hidden bg-mist ${i === 0 ? "col-span-2 aspect-[16/10] lg:col-span-1 lg:aspect-[3/4]" : "aspect-[3/4]"}`}
             >
               {c.image && (
                 <Image
@@ -118,9 +124,9 @@ export default async function Home() {
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-ivory sm:p-6">
+              <div className="absolute inset-x-0 bottom-0 p-4 text-paper sm:p-6">
                 <h3 className="font-display text-2xl sm:text-3xl">{c.name}</h3>
-                <p className="mt-1 hidden text-sm text-ivory/80 sm:block">{c.tagline}</p>
+                <p className="mt-1 hidden text-sm text-paper/80 sm:block">{c.tagline}</p>
               </div>
             </Link>
           ))}
@@ -128,16 +134,15 @@ export default async function Home() {
       </section>
 
       {/* Incontournables */}
-      <section className="bg-sand/60 py-20 lg:py-28">
+      <section className="bg-mist/60 py-20 lg:py-28">
         <div className="container-page">
-          <p data-reveal className="eyebrow">Les incontournables</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Les pièces qu’on nous demande le plus</h2>
+          <h2 className="font-display text-4xl sm:text-5xl">Les plus demandés</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-            {featured.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
+            {featured.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div className="mt-12">
             <Link href="/boutique" className="btn-dark">
               Voir toute la collection
             </Link>
@@ -147,14 +152,13 @@ export default async function Home() {
 
       {/* Histoire */}
       <section className="container-page grid gap-10 py-20 md:grid-cols-2 md:items-center lg:py-28">
-        <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+        <div className="relative aspect-[4/5] overflow-hidden bg-mist">
           {storyImage && (
             <Image src={storyImage} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           )}
         </div>
-        <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="md:pl-8">
-          <p className="eyebrow">Notre histoire</p>
-          <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
+        <div className="md:pl-8">
+          <h2 className="font-display text-4xl leading-none sm:text-5xl">
             Une boutique de quartier devenue une adresse de confiance.
           </h2>
           <p className="mt-6 leading-relaxed text-muted">
@@ -163,7 +167,7 @@ export default async function Home() {
             la Tabaski et tous les jours qui comptent.
           </p>
           <Link href="/notre-histoire" className="btn-outline mt-8">
-            Découvrir Soumaya
+            Lire notre histoire
           </Link>
         </div>
       </section>
@@ -172,14 +176,11 @@ export default async function Home() {
       {newest.length > 0 && (
         <section className="container-page pb-4">
           <div className="flex items-end justify-between gap-6 border-t border-line pt-16">
-            <div>
-              <p className="eyebrow">Arrivages</p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl">Nouveautés</h2>
-            </div>
+            <h2 className="font-display text-4xl sm:text-5xl">Nouveautés</h2>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
-            {newest.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
+            {newest.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </section>
@@ -187,22 +188,20 @@ export default async function Home() {
 
       {/* Appel WhatsApp */}
       <section className="container-page pt-20">
-        <div data-reveal className="relative overflow-hidden rounded-sm bg-earth px-6 py-14 text-center text-ivory sm:px-12">
-          <div className="absolute inset-0 opacity-15 [mask-image:radial-gradient(circle,transparent_35%,#000_75%)]">
-            <WaxPattern id="cta-wax" scale={0.5} />
-          </div>
-          <p className="eyebrow relative text-gold">Besoin d’un conseil ?</p>
-          <h2 className="relative mx-auto mt-4 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">
-            Envoyez-nous une photo de votre tenue, on vous aide à choisir.
+        <div className="grid gap-8 border-t border-line pt-14 md:grid-cols-12 md:items-end">
+          <h2 className="font-display text-4xl leading-none sm:text-5xl md:col-span-7">
+            Envoyez-nous une photo de la tenue que vous imaginez, on vous aide à choisir le tissu.
           </h2>
-          <a
-            href={ask("j'aimerais un conseil pour une tenue.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-light relative mt-8"
-          >
-            Discuter sur WhatsApp
-          </a>
+          <div className="md:col-span-5">
+            <a
+              href={ask("j'aimerais un conseil pour une tenue.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-order"
+            >
+              Envoyer une photo sur WhatsApp
+            </a>
+          </div>
         </div>
       </section>
     </>

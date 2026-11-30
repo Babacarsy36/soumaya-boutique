@@ -14,14 +14,14 @@ export default function AddToOrder({ product }: { product: Product }) {
 
   if (!product.inStock) {
     return (
-      <div className="mt-8 rounded-sm bg-sand p-5">
+      <div className="mt-8 bg-mist p-5">
         <p className="font-semibold">Article momentanément épuisé</p>
         <p className="mt-1 text-sm text-muted">Demandez-nous quand il revient en boutique.</p>
         <a
-          href={whatsapp(`Bonjour ${SHOP_NAME}, l'article « ${product.name} » sera-t-il bientôt disponible ?`)}
+          href={whatsapp(`Bonjour ${SHOP_NAME}, l'article « ${product.name} » sera-t-il bientôt disponible ?`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-whatsapp mt-4 w-full"
+          className="btn-order mt-4 w-full"
         >
           Être prévenu(e) sur WhatsApp
         </a>
@@ -39,7 +39,7 @@ export default function AddToOrder({ product }: { product: Product }) {
   const quickMessage = (ref?: string) =>
     `Bonjour ${SHOP_NAME}, je souhaite commander :\n\n• ${quantity} × ${product.name}${
       option ? ` (${option})` : ""
-    } — ${formatPrice(price * quantity)}${ref ? `\n\nRéf. commande : ${ref}` : ""}`;
+    } : ${formatPrice(price * quantity)}${ref ? `\n\nRéf. commande : ${ref}` : ""}`;
 
   return (
     <div className="mt-6 space-y-6">
@@ -59,7 +59,7 @@ export default function AddToOrder({ product }: { product: Product }) {
                 onClick={() => setOption(label)}
                 aria-pressed={label === option}
                 className={`min-w-12 rounded-full border px-4 py-2 text-sm transition-colors ${
-                  label === option ? "border-ink bg-ink text-ivory" : "border-line hover:border-ink"
+                  label === option ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
                 }`}
               >
                 {label}
@@ -82,7 +82,7 @@ export default function AddToOrder({ product }: { product: Product }) {
           href={whatsapp(quickMessage())}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-whatsapp w-full"
+          className="btn-order w-full"
           onClick={(e) =>
             sendOrder(
               { lines: [{ slug: product.slug, option, quantity }], customer: { name: "", city: "", note: "" } },
@@ -96,7 +96,7 @@ export default function AddToOrder({ product }: { product: Product }) {
       </div>
 
       {added && (
-        <p role="status" className="rounded-sm bg-sand px-4 py-3 text-sm">
+        <p role="status" className="bg-mist px-4 py-3 text-sm">
           Ajouté à votre commande.{" "}
           <Link href="/commande" className="font-semibold underline underline-offset-4">
             Voir ma commande

@@ -53,33 +53,33 @@ const corners = (size: number) => [
 // Wax : cercles concentriques, feuilles et pois, dans les couleurs du site.
 const waxTile = (
   <>
-    <rect width="250" height="250" fill="#1f2d5c" />
-    <circle cx="125" cy="125" r="96" fill="#b06a24" />
+    <rect width="250" height="250" fill="#1b1f4b" />
+    <circle cx="125" cy="125" r="96" fill="#d6246e" />
     <circle
       cx="125"
       cy="125"
       r="80"
       fill="none"
-      stroke="#f8f3eb"
+      stroke="#fafaf7"
       strokeWidth="6"
       strokeDasharray="2 12"
       strokeLinecap="round"
     />
-    <circle cx="125" cy="125" r="64" fill="#6e3519" />
-    <circle cx="125" cy="125" r="48" fill="#c9a35b" />
-    <circle cx="125" cy="125" r="30" fill="#1f2d5c" />
-    <circle cx="125" cy="125" r="14" fill="#f8f3eb" />
+    <circle cx="125" cy="125" r="64" fill="#8f1446" />
+    <circle cx="125" cy="125" r="48" fill="#f2b705" />
+    <circle cx="125" cy="125" r="30" fill="#1b1f4b" />
+    <circle cx="125" cy="125" r="14" fill="#fafaf7" />
     {corners(250).map(([cx, cy]) => (
       <g key={`${cx}-${cy}`}>
-        <circle cx={cx} cy={cy} r="46" fill="#c9a35b" />
-        <circle cx={cx} cy={cy} r="32" fill="#f8f3eb" />
-        <circle cx={cx} cy={cy} r="18" fill="#b06a24" />
+        <circle cx={cx} cy={cy} r="46" fill="#f2b705" />
+        <circle cx={cx} cy={cy} r="32" fill="#fafaf7" />
+        <circle cx={cx} cy={cy} r="18" fill="#d6246e" />
       </g>
     ))}
     {[0, 90, 180, 270].map((r) => (
       <g key={r} transform={`rotate(${r} 125 125)`}>
-        <path d="M125 2 C141 14 141 32 125 22 C109 32 109 14 125 2Z" fill="#f8f3eb" />
-        <circle cx="125" cy="38" r="4" fill="#c9a35b" />
+        <path d="M125 2 C141 14 141 32 125 22 C109 32 109 14 125 2Z" fill="#fafaf7" />
+        <circle cx="125" cy="38" r="4" fill="#f2b705" />
       </g>
     ))}
     {[
@@ -88,7 +88,7 @@ const waxTile = (
       [62, 188],
       [188, 188],
     ].map(([cx, cy]) => (
-      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="6" fill="#c9a35b" />
+      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="6" fill="#f2b705" />
     ))}
   </>
 );
@@ -96,9 +96,9 @@ const waxTile = (
 // Bazin damassé : médaillons ton sur ton, rehaussés d'or.
 const bazinTile = (
   <>
-    <rect width="200" height="200" fill="#f1e8da" />
-    <path d="M100 8 L192 100 L100 192 L8 100Z" fill="#e6d9c4" stroke="#c9a35b" strokeWidth="1.5" />
-    <path d="M100 30 L170 100 L100 170 L30 100Z" fill="none" stroke="#d8c6a8" strokeWidth="1" />
+    <rect width="200" height="200" fill="#f3f2f7" />
+    <path d="M100 8 L192 100 L100 192 L8 100Z" fill="#e6e4ef" stroke="#b4b1cc" strokeWidth="1.5" />
+    <path d="M100 30 L170 100 L100 170 L30 100Z" fill="none" stroke="#d2cfe2" strokeWidth="1" />
     {Array.from({ length: 8 }, (_, i) => (
       <ellipse
         key={i}
@@ -107,15 +107,15 @@ const bazinTile = (
         rx="11"
         ry="30"
         transform={`rotate(${i * 45} 100 100)`}
-        fill="#f6efe3"
-        stroke="#c9a35b"
+        fill="#fafaf7"
+        stroke="#b4b1cc"
         strokeWidth="1"
       />
     ))}
-    <circle cx="100" cy="100" r="12" fill="#c9a35b" />
-    <circle cx="100" cy="100" r="5" fill="#f6efe3" />
+    <circle cx="100" cy="100" r="12" fill="#b4b1cc" />
+    <circle cx="100" cy="100" r="5" fill="#fafaf7" />
     {corners(200).map(([cx, cy]) => (
-      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" fill="#c9a35b" />
+      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7" fill="#b4b1cc" />
     ))}
   </>
 );

@@ -16,9 +16,9 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 /
 
 // Les trois étapes de la plongée : texte affiché entre `from` et `to`, voile sombre `veil`.
 const beats = [
-  { label: "Le wax", text: "Des motifs qui racontent une histoire.", from: 0.2, to: 0.4, veil: 0.5 },
-  { label: "Le bazin", text: "Un éclat qui se remarque à chaque pas.", from: 0.46, to: 0.62, veil: 0.1, dark: true },
-  { label: "La soie", text: "La douceur des grandes occasions.", from: 0.7, to: 0.84, veil: 0.35 },
+  { label: "Le wax", text: "Imprimé des deux côtés, en couleurs franches.", from: 0.2, to: 0.4, veil: 0.5 },
+  { label: "Le bazin", text: "Teint, battu, brillant au soleil.", from: 0.46, to: 0.62, veil: 0.1, dark: true },
+  { label: "La soie", text: "Pour les tenues de cérémonie.", from: 0.7, to: 0.84, veil: 0.35 },
 ];
 
 export default function WaxDive({ photo }: { photo?: string }) {
@@ -130,7 +130,7 @@ export default function WaxDive({ photo }: { photo?: string }) {
   }, []);
 
   return (
-    <section ref={root} aria-label="Entrez dans le wax" className="wax-dive relative bg-ink text-ivory">
+    <section ref={root} aria-label="Entrez dans le wax" className="wax-dive relative bg-ink text-paper">
       <div className="wax-dive-stage sticky top-16 h-[calc(100svh-4rem)] overflow-hidden md:top-20 md:h-[calc(100svh-5rem)]">
         {/* La boutique, vue de loin */}
         <div data-part="photo" className="wax-dive-photo absolute inset-0 origin-center">
@@ -139,10 +139,10 @@ export default function WaxDive({ photo }: { photo?: string }) {
         </div>
 
         {/* Le coupon : soie au fond, bazin au milieu, wax devant */}
-        <div data-part="swatch" className="wax-dive-swatch absolute inset-0 origin-bottom shadow-2xl">
+        <div data-part="swatch" className="wax-dive-swatch absolute inset-0 origin-bottom">
           <div
             data-part="silk"
-            className="absolute inset-0 bg-[linear-gradient(115deg,#3d190b_0%,#6e3519_22%,#b06a24_42%,#e7b56c_50%,#b06a24_58%,#6e3519_78%,#3d190b_100%)] bg-[length:300%_100%]"
+            className="absolute inset-0 bg-[linear-gradient(115deg,#4a0c2a_0%,#8f1446_22%,#d6246e_42%,#f7a8c8_50%,#d6246e_58%,#8f1446_78%,#4a0c2a_100%)] bg-[length:300%_100%]"
           >
             {/* Plis du satin */}
             <div className="absolute inset-0 bg-[repeating-linear-gradient(100deg,rgb(0_0_0/0.18)_0%,transparent_6%,rgb(255_255_255/0.12)_11%,transparent_17%,rgb(0_0_0/0.1)_24%)] mix-blend-soft-light" />
@@ -168,52 +168,52 @@ export default function WaxDive({ photo }: { photo?: string }) {
         </div>
         <div
           data-part="ring"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold opacity-0 shadow-[0_0_40px_rgb(201_163_91/0.6)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-saffron opacity-0"
         />
 
         {/* Textes */}
         <div
           data-part="intro"
-          className="wax-dive-intro absolute inset-x-0 top-[8%] px-4 text-center [text-shadow:0_2px_24px_rgb(27_21_17/0.6)]"
+          className="wax-dive-intro absolute inset-x-0 top-[5%] px-4 text-center [text-shadow:0_2px_24px_rgb(27_31_75/0.6)]"
         >
-          <p className="eyebrow text-gold">Soumaya Boutique · Dakar</p>
-          <h1 className="mx-auto mt-4 max-w-3xl font-display text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">
-            Entrez dans le <em className="text-gold">wax</em>
+          <h1 className="mx-auto max-w-4xl font-display text-6xl uppercase leading-[0.88] sm:text-7xl lg:text-8xl">
+            Les tissus de vos fêtes
           </h1>
+          <p className="mx-auto mt-3 max-w-md text-base text-paper/90">
+            Wax, bazin et soie à Dakar. Commande sur WhatsApp, livraison dans tout le Sénégal.
+          </p>
         </div>
         <p
           data-part="hint"
-          className="wax-dive-hint absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-ivory/80"
+          className="wax-dive-hint absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-sm text-paper/80"
         >
           Faites défiler
-          <span className="h-8 w-px animate-pulse bg-ivory/60" aria-hidden="true" />
+          <span className="h-8 w-px bg-paper/60" aria-hidden="true" />
         </p>
         {beats.map((b, i) => (
           <div
             key={b.label}
             data-part={`beat-${i}`}
             className={`wax-dive-beat absolute inset-x-0 top-1/2 -mt-16 px-6 text-center opacity-0 ${
-              b.dark ? "text-ink" : "text-ivory [text-shadow:0_2px_24px_rgb(27_21_17/0.6)]"
+              b.dark ? "text-ink" : "text-paper [text-shadow:0_2px_24px_rgb(27_31_75/0.6)]"
             }`}
           >
-            <p className={`eyebrow ${b.dark ? "text-earth" : "text-gold"}`}>
-              {String(i + 1).padStart(2, "0")} · {b.label}
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-tight sm:text-6xl">{b.text}</p>
+            <p className="font-display text-6xl uppercase leading-none sm:text-8xl">{b.label}</p>
+            <p className="mx-auto mt-4 max-w-md text-lg sm:text-xl">{b.text}</p>
           </div>
         ))}
         <div
           data-part="outro"
-          className="wax-dive-outro absolute inset-x-0 bottom-[12%] px-6 text-center opacity-0 [text-shadow:0_2px_24px_rgb(27_21_17/0.6)]"
+          className="wax-dive-outro absolute inset-x-0 bottom-[12%] px-6 text-center opacity-0 [text-shadow:0_2px_24px_rgb(27_31_75/0.6)]"
         >
-          <p className="mx-auto max-w-xl font-display text-3xl leading-tight sm:text-5xl">
-            Wax, bazin et soie, choisis un à un pour vos grandes occasions.
+          <p className="mx-auto max-w-xl font-display text-4xl leading-none sm:text-6xl">
+            Choisis un à un, pour la Tabaski, les mariages et les baptêmes
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 [text-shadow:none]">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 [text-shadow:none]">
             <Link href="/boutique?categorie=tissus" className="btn-light">
               Voir les tissus
             </Link>
-            <Link href="/boutique" className="btn border border-ivory/40 text-ivory hover:border-ivory">
+            <Link href="/boutique" className="text-sm font-semibold underline underline-offset-4">
               Toute la boutique
             </Link>
           </div>

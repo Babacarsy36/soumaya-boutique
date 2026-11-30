@@ -8,7 +8,7 @@ import { useOrder } from "@/lib/order";
 const nav = [
   { href: "/boutique", label: "Boutique" },
   { href: "/boutique?categorie=tissus", label: "Tissus" },
-  { href: "/boutique?categorie=parfums", label: "Parfums" },
+  { href: "/collections", label: "Collections" },
   { href: "/notre-histoire", label: "Notre histoire" },
   { href: "/nous-trouver", label: "Nous trouver" },
 ];
@@ -32,13 +32,12 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
-        scrolled || open ? "border-line bg-ivory/95 backdrop-blur" : "border-transparent bg-ivory"
+        scrolled || open ? "border-line bg-paper" : "border-transparent bg-paper"
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" className="flex items-baseline gap-2" aria-label="Soumaya Boutique, accueil">
-          <span className="font-display text-2xl font-semibold tracking-wide md:text-3xl">Soumaya</span>
-          <span className="eyebrow hidden text-[0.6rem] sm:inline">Boutique · Dakar</span>
+        <Link href="/" className="font-display text-3xl uppercase leading-none md:text-4xl" aria-label="Soumaya Boutique, accueil">
+          Soumaya
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
@@ -46,7 +45,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-ink/80 transition-colors hover:text-ochre"
+              className="text-base font-medium text-ink/80 underline-offset-8 transition-colors hover:text-ink hover:underline"
             >
               {item.label}
             </Link>
@@ -61,7 +60,7 @@ export default function Header() {
             <BagIcon />
             <span className="hidden sm:inline">Ma commande</span>
             {count > 0 && (
-              <span className="inline-flex min-w-5 justify-center rounded-full bg-ochre px-1.5 text-xs text-white">
+              <span className="inline-flex min-w-5 justify-center rounded-full bg-accent px-1.5 text-xs text-white">
                 {count}
               </span>
             )}
@@ -91,7 +90,7 @@ export default function Header() {
           <ul className="container-page py-4">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block py-3 font-display text-2xl">
+                <Link href={item.href} className="block py-3 font-display text-3xl uppercase">
                   {item.label}
                 </Link>
               </li>

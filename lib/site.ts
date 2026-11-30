@@ -14,6 +14,10 @@ export type Settings = {
   hours: { days: string; time: string }[];
   instagram?: string;
   tiktok?: string;
+  promo?: string;
+  promoUntil?: string;
+  wolof: string;
+  wolofMeaning: string;
   heroText: string;
   heroImage?: string;
   spotlight?: string;
@@ -25,7 +29,7 @@ export type About = { title: string; image?: string; paragraphs: string[] };
 type SettingsDoc = Partial<Omit<Settings, "heroImage">> & { heroImage?: object };
 
 const settingsQuery = `*[_type == "settings" && _id == "settings"][0] {
-  whatsapp, address, mapsUrl, hours, instagram, tiktok, heroText, heroImage,
+  whatsapp, address, mapsUrl, hours, instagram, tiktok, promo, promoUntil, wolof, wolofMeaning, heroText, heroImage,
   "spotlight": spotlight->slug.current, faq
 }`;
 
@@ -47,6 +51,10 @@ export const getSettings = cache(async (): Promise<Settings> => {
     hours: filled(doc.hours, defaults.hours),
     instagram: doc.instagram ?? undefined,
     tiktok: doc.tiktok ?? undefined,
+    promo: doc.promo || undefined,
+    promoUntil: doc.promoUntil ?? undefined,
+    wolof: filled(doc.wolof, defaults.wolof),
+    wolofMeaning: filled(doc.wolofMeaning, defaults.wolofMeaning),
     heroText: filled(doc.heroText, defaults.heroText),
     heroImage: imageUrl(doc.heroImage, 2000),
     spotlight: doc.spotlight ?? undefined,

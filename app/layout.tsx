@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
-import Script from "next/script";
+import { Archivo, Big_Shoulders } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+// Titres : lettres d'affiche serrées, comme une enseigne de fête. Texte : grotesque lisible sur téléphone.
+const shoulders = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-shoulders" });
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://soumayaboutique.com"),
   title: {
-    default: "Soumaya Boutique — Tissus, parfums et accessoires à Dakar",
+    default: "Soumaya Boutique, tissus, parfums et accessoires à Dakar",
     template: "%s · Soumaya Boutique",
   },
   description:
@@ -24,15 +18,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning : la classe « reveal » est ajoutée avant l'hydratation (voir Reveal.tsx).
-    <html lang="fr" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
-      <body>
-        {/* Pose la classe avant le premier affichage, pour éviter que le contenu clignote. */}
-        <Script id="reveal" strategy="beforeInteractive">
-          {`if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reveal")`}
-        </Script>
-        {children}
-      </body>
+    <html lang="fr" className={`${shoulders.variable} ${archivo.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

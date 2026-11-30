@@ -8,7 +8,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row-reverse">
-      <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-sm bg-sand">
+      <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-mist">
         <Image
           key={images[active]}
           src={images[active]}
@@ -28,7 +28,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
                 onClick={() => setActive(i)}
                 aria-label={`Afficher la photo ${i + 1}`}
                 aria-pressed={i === active}
-                className={`relative block aspect-square w-20 overflow-hidden rounded-sm border-2 ${
+                className={`relative block aspect-square w-20 overflow-hidden border-2 ${
                   i === active ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >

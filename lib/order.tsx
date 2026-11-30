@@ -131,18 +131,18 @@ export function orderMessage(
   const items = lines
     .map(
       (l) =>
-        `• ${l.quantity} × ${l.name}${l.option ? ` (${l.option})` : ""} — ${formatPrice(l.price * l.quantity)}`,
+        `• ${l.quantity} × ${l.name}${l.option ? ` (${l.option})` : ""} : ${formatPrice(l.price * l.quantity)}`,
     )
     .join("\n");
   const details = [
-    customer.name && `Nom : ${customer.name}`,
-    customer.city && `Livraison : ${customer.city}`,
-    customer.note && `Remarque : ${customer.note}`,
+    customer.name && `Nom : ${customer.name}`,
+    customer.city && `Livraison : ${customer.city}`,
+    customer.note && `Remarque : ${customer.note}`,
   ].filter(Boolean);
   return [
-    `Bonjour ${SHOP_NAME}, je souhaite commander :`,
+    `Bonjour ${SHOP_NAME}, je souhaite commander :`,
     items,
-    [`Total : ${formatPrice(total)}`, ...details, ref && `Réf. commande : ${ref}`].filter(Boolean).join("\n"),
+    [`Total : ${formatPrice(total)}`, ...details, ref && `Réf. commande : ${ref}`].filter(Boolean).join("\n"),
   ].join("\n\n");
 }
 

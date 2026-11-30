@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Marquee from "@/components/Marquee";
 import PageHero from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
 import { getCategories, getCategory, getProducts } from "@/lib/catalogue";
@@ -41,16 +40,7 @@ export default async function Boutique({ searchParams }: Props) {
   return (
     <>
       <PageHero
-        eyebrow={category ? "Boutique" : "Boutique · Dakar"}
-        title={
-          category ? (
-            category.name
-          ) : (
-            <>
-              Toute la <em className="text-gold">collection</em>
-            </>
-          )
-        }
+        title={category ? category.name : "La boutique"}
         intro={category ? category.tagline : "Tissus, parfums, chaussures et accessoires sélectionnés à Dakar."}
         image={category?.image}
       >
@@ -63,8 +53,8 @@ export default async function Boutique({ searchParams }: Props) {
                   <Link
                     href={href({ categorie: c.slug, tri })}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-block rounded-full border px-4 py-2 text-sm backdrop-blur transition-colors ${
-                      active ? "border-gold bg-gold text-ink" : "border-ivory/30 bg-ink/30 hover:border-ivory"
+                    className={`inline-block rounded-full border px-4 py-2 text-sm transition-colors ${
+                      active ? "border-paper bg-paper text-ink" : "border-paper/40 bg-ink hover:border-paper"
                     }`}
                   >
                     {c.name}
@@ -82,7 +72,7 @@ export default async function Boutique({ searchParams }: Props) {
             {list.length} article{list.length > 1 ? "s" : ""}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 whitespace-nowrap text-sm">
-            <span className="text-muted">Trier :</span>
+            <span className="text-muted">Trier :</span>
             {sorts.map((s) => (
               <Link
                 key={s.value}
@@ -97,11 +87,10 @@ export default async function Boutique({ searchParams }: Props) {
 
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((p, i) => (
-            <ProductCard key={p.slug} product={p} priority={i < 4} index={i} />
+            <ProductCard key={p.slug} product={p} priority={i < 4} />
           ))}
         </div>
       </div>
-      <Marquee className="mt-24 -mb-24 bg-earth text-ivory" />
     </>
   );
 }

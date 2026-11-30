@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #f8f3eb;
-  --color-sand: #efe5d6;
-  --color-ink: #1b1511;
-  --color-muted: #6f6258;
-  --color-ochre: #b06a24;
-  --color-earth: #6e3519;
-  --color-gold: #c9a35b;
-  --color-line: #e2d6c4;
+  /* Direction « Affiche de fête » (UNSLOP.md) : le blanc du bazin, l'indigo du wax,
+     un seul accent fuchsia réservé à la commande. */
+  --color-paper: #fafaf7;
+  --color-mist: #eeedf4;
+  --color-ink: #1b1f4b;
+  --color-muted: #5a5d7a;
+  --color-line: #dcdbe6;
+  --color-accent: #d6246e;
+  --color-accent-dark: #b51a5a;
+  /* Couleurs du tissu seulement (motifs wax et bazin) */
+  --color-saffron: #f2b705;
 
-  --font-display: var(--font-cormorant), "Times New Roman", serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
 @layer base {
@@ -20,13 +23,13 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-ivory text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
   }
   ::selection {
-    @apply bg-gold/40;
+    @apply bg-accent/20;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ochre;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }
 
@@ -34,28 +37,39 @@
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
 }
 
-@utility eyebrow {
-  @apply text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-ochre;
+/* Titres d'affiche : lettres serrées et grasses, une seule voix. */
+@layer base {
+  .font-display {
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+}
+
+/* Petite étiquette d'information (pied de page, fiches) : pas de capitales espacées. */
+@utility label {
+  @apply text-sm font-semibold text-muted;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition-colors duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Le seul bouton fuchsia : commander (WhatsApp, panier). */
+@utility btn-order {
+  @apply btn bg-accent text-white hover:bg-accent-dark;
 }
 
 @utility btn-dark {
-  @apply btn bg-ink text-ivory hover:bg-earth;
+  @apply btn bg-ink text-paper hover:bg-ink/85;
 }
 
 @utility btn-light {
-  @apply btn bg-ivory text-ink hover:bg-sand;
+  @apply btn bg-paper text-ink hover:bg-mist;
 }
 
 @utility btn-outline {
-  @apply btn border border-ink/20 text-ink hover:border-ink;
-}
-
-@utility btn-whatsapp {
-  @apply btn bg-[#1f7a4d] text-white hover:bg-[#17603c];
+  @apply btn border border-ink/25 text-ink hover:border-ink;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,56 +128,19 @@
   }
 }
 
-/* Apparition au défilement (components/Reveal.tsx). La classe .reveal n'est posée que si
-   JavaScript tourne et que les animations sont permises : sinon tout reste visible. */
-.reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 90ms);
-}
-.reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Bandeau défilant (components/Marquee.tsx) */
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Lent mouvement du motif ou de la photo d'en-tête (components/PageHero.tsx) */
-.hero-drift {
-  animation: hero-drift 24s ease-in-out infinite alternate;
-}
-@keyframes hero-drift {
-  to {
-    transform: scale(1.08) translateX(-2%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee,
-  .hero-drift {
-    animation: none;
-  }
-}
-
-.spin-slow {
-  animation: spin 30s linear infinite;
+/* Tour de la façade au défilement (FacadeScroll) */
+.facade-scroll {
+  height: 450vh;
 }
 @media (prefers-reduced-motion: reduce) {
-  .spin-slow {
-    animation: none;
+  .facade-scroll {
+    height: auto;
+  }
+  .facade-scroll-stage {
+    position: relative;
+    top: 0;
+  }
+  .facade-scroll-hint {
+    display: none;
   }
 }

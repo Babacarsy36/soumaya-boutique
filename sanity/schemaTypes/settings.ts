@@ -47,6 +47,34 @@ export const settings = defineType({
     defineField({ name: "tiktok", title: "Lien TikTok", type: "url", group: "contact" }),
 
     defineField({
+      name: "promo",
+      title: "Bandeau promo",
+      description: "Texte court affiché en haut de toutes les pages, par exemple « -10 % sur le bazin jusqu'au 30 novembre ». Vide : pas de bandeau.",
+      type: "string",
+      group: "home",
+      validation: (r) => r.max(80),
+    }),
+    defineField({
+      name: "promoUntil",
+      title: "Fin du bandeau promo",
+      description: "Le bandeau disparaît tout seul après cette date.",
+      type: "date",
+      group: "home",
+    }),
+    defineField({
+      name: "wolof",
+      title: "Phrase en wolof",
+      description: "Écrite en très grand sur l'accueil, par exemple « Dalal ak jàmm ».",
+      type: "string",
+      group: "home",
+    }),
+    defineField({
+      name: "wolofMeaning",
+      title: "Traduction de la phrase",
+      type: "string",
+      group: "home",
+    }),
+    defineField({
       name: "heroText",
       title: "Texte d'accueil",
       description: "Sous le grand titre de la page d'accueil.",

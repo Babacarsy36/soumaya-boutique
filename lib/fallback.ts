@@ -1,6 +1,7 @@
 // Catalogue de secours, repris de l'ancien site : affiché tant que Sanity n'est pas relié,
 // et importé une fois dans Sanity comme point de départ.
 import type { Category, Product } from "./catalogue";
+import type { Collection } from "./collections";
 import type { About, Settings } from "./site";
 
 const unsplash = (id: string) =>
@@ -180,18 +181,20 @@ export const fallbackSettings: Settings = {
     { days: "Lundi – Samedi", time: "10h – 20h" },
     { days: "Dimanche", time: "Fermé" },
   ],
+  wolof: "Dalal ak jàmm",
+  wolofMeaning: "Bienvenue chez vous",
   heroText:
     "Wax hollandais, bazin riche, parfums d’Orient et accessoires de fête. Une sélection faite à Dakar, livrée partout au Sénégal.",
   faq: [
     {
-      question: "Comment passer commande ?",
+      question: "Comment passer commande ?",
       answer:
         "Ajoutez vos articles à votre commande, puis envoyez-la sur WhatsApp. Nous confirmons la disponibilité, le prix de livraison et le paiement avec vous.",
     },
-    { question: "Quels moyens de paiement acceptez-vous ?", answer: "Wave, Orange Money, ou espèces à la livraison et en boutique." },
-    { question: "Livrez-vous hors de Dakar ?", answer: "Oui, partout au Sénégal. Comptez 24 h à Dakar et 48 à 72 h en région." },
+    { question: "Quels moyens de paiement acceptez-vous ?", answer: "Wave, Orange Money, ou espèces à la livraison et en boutique." },
+    { question: "Livrez-vous hors de Dakar ?", answer: "Oui, partout au Sénégal. Comptez 24 h à Dakar et 48 à 72 h en région." },
     {
-      question: "Puis-je échanger un article ?",
+      question: "Puis-je échanger un article ?",
       answer:
         "Oui, sous 7 jours pour un article non porté et dans son emballage. Les tissus coupés ne sont ni repris ni échangés.",
     },
@@ -206,3 +209,61 @@ export const fallbackAbout: About = {
     "Que vous passiez en boutique ou que vous commandiez sur WhatsApp, vous trouvez la même attention.",
   ],
 };
+
+// Collections par occasion, montrées tant que l'admin n'en contient aucune.
+const image = (slug: string) => fallbackProducts.find((p) => p.slug === slug)?.images[0] ?? "";
+
+export const fallbackCollections: Collection[] = [
+  {
+    slug: "tabaski",
+    name: "Tabaski",
+    tagline: "Le blanc du matin de fête, le parfum qui reste.",
+    story:
+      "Le jour de la Tabaski commence tôt. Un bazin qui tient toute la journée, un parfum pour la prière et des sandales pour les visites en famille.",
+    image: image("bazin-riche-getzner-blanc"),
+    looks: [
+      { title: "La prière", phrase: "Bazin blanc, coupe ample, éclat discret.", product: "bazin-riche-getzner-blanc" },
+      { title: "Le sillage", phrase: "Un oud boisé qui suit chaque salutation.", product: "oud-royal-intense" },
+      { title: "Les visites", phrase: "Sandales dorées pour aller de maison en maison.", product: "sandales-dorees" },
+    ],
+  },
+  {
+    slug: "mariage",
+    name: "Mariage",
+    tagline: "Des couleurs franches pour le grand jour.",
+    story:
+      "Au mariage, on se remarque. Un wax aux grandes fleurs pour la famille de la mariée, de l'or aux poignets et des escarpins pour la soirée.",
+    image: image("wax-fleurs-de-mariage"),
+    looks: [
+      { title: "La famille", phrase: "Le même wax pour toute la famille.", product: "wax-fleurs-de-mariage" },
+      { title: "La parure", phrase: "Collier et boucles assortis.", product: "parure-bijoux-or" },
+      { title: "La soirée", phrase: "Des talons pour danser jusqu'au bout.", product: "escarpins-soiree" },
+    ],
+  },
+  {
+    slug: "bapteme",
+    name: "Baptême",
+    tagline: "La douceur d'une soie pour accueillir l'enfant.",
+    story:
+      "Le baptême est une fête de matin et de partage. Une soie légère, un parfum de rose et un sac pour les cadeaux.",
+    image: image("soie-imprimee-savane"),
+    looks: [
+      { title: "L'accueil", phrase: "Une soie imprimée, légère sous la chaleur.", product: "soie-imprimee-savane" },
+      { title: "La rose", phrase: "Un parfum doux, jamais trop fort.", product: "rose-de-damas" },
+      { title: "Les cadeaux", phrase: "Un sac en cuir assez grand pour tout porter.", product: "sac-cuir-camel" },
+    ],
+  },
+  {
+    slug: "korite",
+    name: "Korité",
+    tagline: "Après le Ramadan, des couleurs neuves.",
+    story:
+      "La Korité, c'est l'habit neuf après un mois de jeûne. Des tissus qui changent de l'ordinaire et des accessoires qui finissent la tenue.",
+    image: image("parure-bijoux-or"),
+    looks: [
+      { title: "L'habit neuf", phrase: "Un bazin riche pour la grande prière.", product: "bazin-riche-getzner-blanc" },
+      { title: "La touche d'or", phrase: "Une parure qui accroche la lumière.", product: "parure-bijoux-or" },
+      { title: "Le parfum", phrase: "Rose de Damas pour la journée.", product: "rose-de-damas" },
+    ],
+  },
+];
